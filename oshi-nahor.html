@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Даъватномаи Оши Наҳор</title>
+<meta property="og:title" content="Даъватномаи Оши Наҳор"/>
+<meta property="og:description" content="Шумо ба оши наҳори мо даъват шудаед!"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --dark:#2e1a08;
+  --gold:#c8a96a;
+  --gold-lt:#f0c860;
+  --cream:#f8f3ea;
+  --cream2:#fff8ee;
+  --brown:#1e1408;
+  --brown2:#7a4a10;
+  --muted:#9a7040;
+  --border:#e8d8b0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#1a0e04;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:40px 0 80px;
+  font-family:'Jost',sans-serif;
+  color:var(--brown);
+}
+.card{
+  width:100%;max-width:400px;
+  background:var(--cream);
+  border-left:5px solid var(--dark);
+  border-right:5px solid var(--dark);
+  animation:rise 1s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
+
+/* ── CHAKAN STRIP ── */
+.strip{
+  width:100%;background:var(--dark);
+  padding:10px 0;display:block;
+}
+.strip svg{display:block;margin:0 auto}
+
+/* ── HERO ── */
+.hero{
+  padding:44px 32px 40px;
+  text-align:center;
+  position:relative;
+}
+.hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 6px,transparent 6px,transparent 12px);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:var(--gold);
+}
+.event-lbl{
+  font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--muted);
+  margin-bottom:20px;
+}
+.names{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:42px;
+  line-height:1.15;color:var(--brown);font-weight:400;
+}
+.names em{color:var(--brown2)}
+.names-sep{
+  display:block;font-size:20px;
+  color:var(--gold);line-height:1.6;
+  font-family:'Cormorant Garamond',serif;
+  font-style:normal;
+}
+.bismillah{
+  font-size:10px;letter-spacing:2px;
+  color:var(--muted);text-transform:uppercase;
+  margin-top:14px;
+}
+.rosette{display:flex;justify-content:center;margin:18px 0 4px}
+
+/* ── HOST ── */
+.host{
+  background:var(--dark);
+  padding:20px 32px;text-align:center;
+}
+.host-lbl{
+  font-size:10px;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:6px;
+}
+.host-name{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:26px;
+  color:var(--gold-lt);font-weight:400;
+}
+
+/* ── INFO ── */
+.body{padding:0 32px}
+.info-sec{padding:12px 0 8px}
+.irow{
+  display:flex;justify-content:space-between;
+  align-items:baseline;padding:9px 0;
+  border-bottom:1px solid var(--border);
+}
+.irow:last-child{border-bottom:none}
+.ilbl{
+  font-size:10px;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--muted);
+  flex-shrink:0;
+}
+.ival{
+  font-size:13px;font-weight:500;
+  color:var(--brown);text-align:right;
+  max-width:62%;
+}
+
+/* ── DIVIDER ── */
+.div-line{
+  display:flex;align-items:center;gap:8px;
+  margin:14px 0 4px;
+}
+.div-line::before,.div-line::after{
+  content:'';flex:1;height:1px;background:var(--gold);
+}
+.div-dot{color:var(--brown2);font-size:11px;letter-spacing:4px}
+
+/* ── COUNTDOWN ── */
+.cd-wrap{padding:10px 0 4px}
+.cd-title{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);text-align:center;margin-bottom:10px;
+}
+.cd{display:flex;gap:6px;justify-content:center}
+.cdb{
+  flex:1;border:1px solid var(--gold);
+  border-radius:6px;padding:10px 4px 7px;
+  text-align:center;background:var(--cream2);
+}
+.cdn{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;line-height:1;
+  color:var(--dark);font-weight:400;
+}
+.cdl{
+  font-size:8px;text-transform:uppercase;
+  letter-spacing:1.2px;color:var(--muted);margin-top:4px;
+}
+
+/* ── FOOTER ── */
+.foot{
+  text-align:center;padding:16px 0 20px;
+  font-size:10px;color:var(--muted);
+  letter-spacing:1px;line-height:2;
+}
+.foot-gold{color:var(--gold);font-size:13px}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* ── SPLASH ── */
+.splash{
+  position:fixed;inset:0;z-index:999;
+  background:#1a0e04;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:24px;cursor:pointer;
+  transition:opacity .8s,visibility .8s;
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-spin{animation:slowspin 12s linear infinite}
+@keyframes slowspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.splash-title{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;color:#f0c860;
+  font-size:26px;text-align:center;line-height:1.45;
+}
+.splash-sub{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#c8a96a;opacity:.7}
+.splash-btn{
+  border:1.5px solid #c8a96a;color:#f0c860;
+  background:transparent;padding:13px 36px;border-radius:40px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Jost',sans-serif;cursor:pointer;
+  animation:gpulse 2s ease-in-out infinite;
+}
+@keyframes gpulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(200,169,106,.45)}
+  50%{box-shadow:0 0 0 12px rgba(200,169,106,0)}
+}
+
+/* ── MUSIC BTN ── */
+.music-bar{
+  position:fixed;bottom:20px;right:20px;z-index:100;
+  display:flex;align-items:center;gap:8px;
+  background:#2e1a08;border:1.5px solid #c8a96a;
+  border-radius:40px;padding:8px 14px 8px 11px;
+  cursor:pointer;transition:transform .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+.music-bar:hover{transform:scale(1.05)}
+.music-ico{font-size:16px;line-height:1}
+.music-lbl{font-size:10px;color:#fff;letter-spacing:1px;font-family:'Jost',sans-serif}
+.music-waves{display:flex;align-items:flex-end;gap:2px;height:12px;margin-left:2px}
+.music-waves span{width:2.5px;background:#f0c860;border-radius:2px;animation:mwave .8s ease-in-out infinite}
+.music-waves span:nth-child(1){height:4px;animation-delay:0s}
+.music-waves span:nth-child(2){height:10px;animation-delay:.15s}
+.music-waves span:nth-child(3){height:6px;animation-delay:.3s}
+.music-waves span:nth-child(4){height:11px;animation-delay:.1s}
+.music-waves span:nth-child(5){height:5px;animation-delay:.25s}
+@keyframes mwave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.music-waves.paused span{animation-play-state:paused}
+
+/* ── RESPONSIVE ── */
+@media(max-width:420px){
+  body{padding:0 0 60px}
+  .card{max-width:100%;border-left:none;border-right:none}
+  .names{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div class="splash" id="splash" onclick="openInvite()">
+  <div class="splash-spin">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <g transform="translate(40,40)">
+        <circle r="6" fill="#c8a96a"/>
+        <path d="M0-20Q5-11 0-4Q-5-11 0-20Z" fill="#c8a96a"/>
+        <path d="M0 20Q5 11 0 4Q-5 11 0 20Z" fill="#c8a96a"/>
+        <path d="M-20 0Q-11 5-4 0Q-11-5-20 0Z" fill="#c8a96a"/>
+        <path d="M20 0Q11 5 4 0Q11-5 20 0Z" fill="#c8a96a"/>
+        <path d="M-14-14Q-7.5-4-3.5-3.5Q-4-7.5-14-14Z" fill="#c8a96a"/>
+        <path d="M14-14Q7.5-4 3.5-3.5Q4-7.5 14-14Z" fill="#c8a96a"/>
+        <path d="M-14 14Q-7.5 4-3.5 3.5Q-4 7.5-14 14Z" fill="#c8a96a"/>
+        <path d="M14 14Q7.5 4 3.5 3.5Q4 7.5 14 14Z" fill="#c8a96a"/>
+        <circle r="28" stroke="#c8a96a" stroke-width=".6" fill="none"/>
+        <circle r="34" stroke="#c8a96a" stroke-width=".3" fill="none" stroke-dasharray="3,4"/>
+      </g>
+    </svg>
+  </div>
+  <p class="splash-title">Даъватнома<br>Оши наҳор</p>
+  <p class="splash-sub"></p>
+  <button class="splash-btn">Кушодан ▶</button>
+</div>
+
+<!-- MUSIC BUTTON -->
+<div class="music-bar" id="musicBar" onclick="toggleMusic()">
+  <span class="music-ico" id="musicIco">🎵</span>
+  <span class="music-lbl" id="musicLbl">Мусиқӣ</span>
+  <div class="music-waves paused" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- ↓ ЗАМЕНИТЕ src НА ССЫЛКУ ВАШЕГО MP3 ФАЙЛА -->
+<audio id="bgMusic" loop>
+  <source src="/Osh.mp3" type="audio/mpeg"/>
+</audio>
+
+<main class="card">
+
+<!-- TOP CHAKAN STRIP -->
+<div class="strip">
+  <svg width="390" height="28" viewBox="0 0 390 28" fill="none">
+    <path d="M0,14 Q13,6 26,14 Q39,22 52,14 Q65,6 78,14 Q91,22 104,14 Q117,6 130,14 Q143,22 156,14 Q169,6 182,14 Q195,22 208,14 Q221,6 234,14 Q247,22 260,14 Q273,6 286,14 Q299,22 312,14 Q325,6 338,14 Q351,22 364,14 Q377,6 390,14" stroke="#c8a96a" stroke-width=".8" opacity=".6"/>
+    <g fill="#c8a96a">
+      <g transform="translate(26,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+      <g transform="translate(78,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(130,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+      <g transform="translate(182,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(195,14)"><circle r="3.5"/><path d="M0-8Q2.2-4.5 0-1.5Q-2.2-4.5 0-8Z"/><path d="M0 8Q2.2 4.5 0 1.5Q-2.2 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.2-1.5 0Q-4.5-2.2-8 0Z"/><path d="M8 0Q4.5 2.2 1.5 0Q4.5-2.2 8 0Z"/><path d="M-5.5-5.5Q-3-1.5-1.3-1.3Q-1.5-3-5.5-5.5Z"/><path d="M5.5-5.5Q3-1.5 1.3-1.3Q1.5-3 5.5-5.5Z"/><path d="M-5.5 5.5Q-3 1.5-1.3 1.3Q-1.5 3-5.5 5.5Z"/><path d="M5.5 5.5Q3 1.5 1.3 1.3Q1.5 3 5.5 5.5Z"/></g>
+      <g transform="translate(208,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(260,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+      <g transform="translate(312,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(364,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+    </g>
+  </svg>
+</div>
+
+<!-- HERO -->
+<div class="hero reveal">
+  <p class="event-lbl">Даъватнома · Оши наҳор</p>
+  <h1 class="names">
+    <em>Баҳодур</em>
+    <span class="names-sep">— ва —</span>
+    <em>Лайло</em>
+  </h1>
+  <p class="bismillah"></p>
+  <div class="rosette" aria-hidden="true">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <g transform="translate(30,30)">
+        <circle r="4" fill="#c8a96a"/>
+        <path d="M0-14Q3.5-8 0-3Q-3.5-8 0-14Z" fill="#c8a96a"/>
+        <path d="M0 14Q3.5 8 0 3Q-3.5 8 0 14Z" fill="#c8a96a"/>
+        <path d="M-14 0Q-8 3.5-3 0Q-8-3.5-14 0Z" fill="#c8a96a"/>
+        <path d="M14 0Q8 3.5 3 0Q8-3.5 14 0Z" fill="#c8a96a"/>
+        <path d="M-10-10Q-5.5-3-2.5-2.5Q-3-5.5-10-10Z" fill="#c8a96a"/>
+        <path d="M10-10Q5.5-3 2.5-2.5Q3-5.5 10-10Z" fill="#c8a96a"/>
+        <path d="M-10 10Q-5.5 3-2.5 2.5Q-3 5.5-10 10Z" fill="#c8a96a"/>
+        <path d="M10 10Q5.5 3 2.5 2.5Q3 5.5 10 10Z" fill="#c8a96a"/>
+        <circle r="18" stroke="#c8a96a" stroke-width=".5"/>
+        <circle r="22" stroke="#c8a96a" stroke-width=".3" stroke-dasharray="2,3"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<!-- HOST -->
+<div class="host reveal">
+  <p class="host-lbl">Мӯҳтарам</p>
+  <!-- ↓ НОМИ МЕҲМОНДОРРО ИНЧОˁ ИВАЗ КУНЕД -->
+  <p class="host-name">Саъди Қурбонов</p>
+</div>
+
+<!-- INFO -->
+<div class="body">
+  <div class="info-sec reveal">
+    <div class="irow">
+      <span class="ilbl">Сана</span>
+      <!-- ↓ САНАРО ИВАЗ КУНЕД -->
+      <span class="ival">15 июни 2026, шанбе</span>
+    </div>
+    <div class="irow">
+      <span class="ilbl">Вақт</span>
+      <!-- ↓ ВАҚТРО ИВАЗ КУНЕД -->
+      <span class="ival">Соати 08:00 — 10:00</span>
+    </div>
+    <div class="irow">
+      <span class="ilbl">Макон</span>
+      <!-- ↓ МАНЗИЛРО ИВАЗ КУНЕД -->
+      <span class="ival">Тӯйхонаи «Панҷруд»</span>
+    </div>
+    <div class="irow">
+      <span class="ilbl">Тамос</span>
+      <!-- ↓ РАҚАМИ ТЕЛЕФОНРО ИВАЗ КУНЕД -->
+      <span class="ival">+992 10000001</span>
+    </div>
+  </div>
+
+  <div class="div-line reveal"><span class="div-dot">✦ ✦ ✦</span></div>
+
+  <!-- COUNTDOWN -->
+  <div class="cd-wrap reveal">
+    <p class="cd-title">То маросим монд</p>
+    <div class="cd" role="timer" aria-label="Шумориши баръакс">
+      <div class="cdb"><div class="cdn" id="cd-d">--</div><div class="cdl">Рӯз</div></div>
+      <div class="cdb"><div class="cdn" id="cd-h">--</div><div class="cdl">Соат</div></div>
+      <div class="cdb"><div class="cdn" id="cd-m">--</div><div class="cdl">Дақиқа</div></div>
+      <div class="cdb"><div class="cdn" id="cd-s">--</div><div class="cdl">Сония</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot reveal">
+  Ҳузури шумо барои мо шарафест<br>
+  <span class="foot-gold">❧</span> Оилаи Турсуновҳо <span class="foot-gold">❧</span>
+</footer>
+
+<!-- BOTTOM CHAKAN STRIP -->
+<div class="strip">
+  <svg width="390" height="28" viewBox="0 0 390 28" fill="none">
+    <path d="M0,14 Q13,6 26,14 Q39,22 52,14 Q65,6 78,14 Q91,22 104,14 Q117,6 130,14 Q143,22 156,14 Q169,6 182,14 Q195,22 208,14 Q221,6 234,14 Q247,22 260,14 Q273,6 286,14 Q299,22 312,14 Q325,6 338,14 Q351,22 364,14 Q377,6 390,14" stroke="#c8a96a" stroke-width=".8" opacity=".6"/>
+    <g fill="#c8a96a">
+      <g transform="translate(26,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+      <g transform="translate(78,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(130,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+      <g transform="translate(182,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(195,14)"><circle r="3.5"/><path d="M0-8Q2.2-4.5 0-1.5Q-2.2-4.5 0-8Z"/><path d="M0 8Q2.2 4.5 0 1.5Q-2.2 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.2-1.5 0Q-4.5-2.2-8 0Z"/><path d="M8 0Q4.5 2.2 1.5 0Q4.5-2.2 8 0Z"/><path d="M-5.5-5.5Q-3-1.5-1.3-1.3Q-1.5-3-5.5-5.5Z"/><path d="M5.5-5.5Q3-1.5 1.3-1.3Q1.5-3 5.5-5.5Z"/><path d="M-5.5 5.5Q-3 1.5-1.3 1.3Q-1.5 3-5.5 5.5Z"/><path d="M5.5 5.5Q3 1.5 1.3 1.3Q1.5 3 5.5 5.5Z"/></g>
+      <g transform="translate(208,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(260,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+      <g transform="translate(312,14)"><circle r="2"/><path d="M0-5.5Q1.5-3 0-1Q-1.5-3 0-5.5Z"/><path d="M0 5.5Q1.5 3 0 1Q-1.5 3 0 5.5Z"/><path d="M-5.5 0Q-3 1.5-1 0Q-3-1.5-5.5 0Z"/><path d="M5.5 0Q3 1.5 1 0Q3-1.5 5.5 0Z"/></g>
+      <g transform="translate(364,14)"><circle r="3"/><path d="M0-7Q2-4 0-1.5Q-2-4 0-7Z"/><path d="M0 7Q2 4 0 1.5Q-2 4 0 7Z"/><path d="M-7 0Q-4 2-1.5 0Q-4-2-7 0Z"/><path d="M7 0Q4 2 1.5 0Q4-2 7 0Z"/><path d="M-5-5Q-3-1.5-1.2-1.2Q-1.5-3-5-5Z"/><path d="M5-5Q3-1.5 1.2-1.2Q1.5-3 5-5Z"/><path d="M-5 5Q-3 1.5-1.2 1.2Q-1.5 3-5 5Z"/><path d="M5 5Q3 1.5 1.2 1.2Q1.5 3 5 5Z"/></g>
+    </g>
+  </svg>
+</div>
+
+</main>
+
+<script>
+/* ── SPLASH + MUSIC ── */
+var playing=false;
+
+function openInvite(){
+  document.getElementById('splash').classList.add('hide');
+  var audio=document.getElementById('bgMusic');
+  audio.play().then(function(){
+    playing=true;
+    document.getElementById('musicIco').textContent='🎶';
+    document.getElementById('musicLbl').textContent='Қатъ';
+    document.getElementById('musicWaves').classList.remove('paused');
+  }).catch(function(){});
+}
+
+function toggleMusic(){
+  var audio=document.getElementById('bgMusic');
+  var ico=document.getElementById('musicIco');
+  var lbl=document.getElementById('musicLbl');
+  var waves=document.getElementById('musicWaves');
+  if(playing){
+    audio.pause();
+    ico.textContent='🎵';lbl.textContent='Мусиқӣ';
+    waves.classList.add('paused');playing=false;
+  }else{
+    audio.play().then(function(){
+      ico.textContent='🎶';lbl.textContent='Қатъ';
+      waves.classList.remove('paused');playing=true;
+    });
+  }
+}
+
+/* ── COUNTDOWN ── */
+(function(){
+  /* ↓ САНАИ МАРОСИМРО ИВАЗ КУНЕД */
+  var t=new Date('2026-06-15T09:00:00');
+  function tick(){
+    var d=t-Date.now();if(d<0)d=0;
+    document.getElementById('cd-d').textContent=Math.floor(d/86400000);
+    document.getElementById('cd-h').textContent=Math.floor(d%86400000/3600000);
+    document.getElementById('cd-m').textContent=Math.floor(d%3600000/60000);
+    document.getElementById('cd-s').textContent=Math.floor(d%60000/1000);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* ── REVEAL ON SCROLL ── */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){
+      e.forEach(function(x){
+        if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}
+      });
+    },{threshold:.1});
+    els.forEach(function(el){io.observe(el)});
+  }else{
+    els.forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+</body>
+</html>

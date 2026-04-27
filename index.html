@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Даъватномаи Тӯй — Бахтиёр &amp; Нилуфар</title>
+<meta property="og:title" content="Даъватномаи Тӯй — Ҷасур &amp; Малика"/>
+<meta property="og:description" content="Шумо ба тӯйи никоҳи мо даъват шудаед! 20 июни 2026, Шанбе"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --crimson:#7a1228;
+  --crimson-mid:#9b1a36;
+  --gold:#c8902a;
+  --gold-lt:#f0c860;
+  --cream:#fdf5e4;
+  --cream2:#f5e8cc;
+  --parchment:#ede0c4;
+  --brown:#2e1a08;
+  --brown2:#6b3c18;
+  --muted:#9a7448;
+  --border:#d4a86a;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#140a04;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:40px 0 80px;
+  font-family:'Jost',sans-serif;
+  color:var(--brown);
+}
+.card{
+  width:100%;max-width:480px;
+  background:var(--cream);
+  position:relative;overflow:hidden;
+  animation:cardReveal 1.2s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes cardReveal{
+  from{opacity:0;transform:translateY(40px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+
+/* CHAKAN SIDE BORDERS */
+.chakan-side{
+  position:absolute;top:0;bottom:0;width:44px;z-index:4;pointer-events:none;
+}
+.chakan-side.left{left:0}
+.chakan-side.right{right:0;transform:scaleX(-1)}
+.chakan-side svg{width:100%;height:100%}
+
+/* HERO */
+.hero{
+  background:var(--crimson);
+  padding:56px 28px 62px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.15;pointer-events:none}
+.hero-wave{position:absolute;bottom:0;left:0;right:0;line-height:0}
+.hero-wave svg{display:block;width:100%}
+.bismillah{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:var(--gold-lt);font-size:15px;letter-spacing:1.5px;
+  margin-bottom:24px;position:relative;z-index:1;
+  animation:fadeUp 1s .2s both;
+}
+.names{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:#fff;font-size:52px;line-height:1.1;font-weight:400;
+  position:relative;z-index:1;animation:fadeUp 1s .35s both;
+}
+.names em{color:var(--gold-lt)}
+.amp{display:block;font-size:30px;color:var(--gold-lt);line-height:1.5}
+.hero-date{
+  color:rgba(255,255,255,.7);font-size:11px;letter-spacing:3.5px;
+  text-transform:uppercase;margin-top:18px;
+  position:relative;z-index:1;animation:fadeUp 1s .5s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* BODY */
+.body{background:var(--cream);position:relative}
+.inner{padding:0 56px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* SECTIONS */
+.sec{padding:6px 0 18px;text-align:center}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:22px;color:var(--crimson);font-weight:400;margin-bottom:12px;
+}
+
+/* WAVE DIVIDER */
+.wdiv{display:block;width:100%;margin:2px 0}
+
+/* COUPLE */
+.couple-row{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0}
+.photo{
+  width:90px;height:90px;border-radius:50%;
+  border:3px solid var(--crimson);background:var(--cream2);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.photo svg{width:60px;height:60px}
+.heart-ico{font-size:26px;color:var(--crimson)}
+
+/* QUOTE */
+.quote-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 2px;margin:8px 0}
+.quote-txt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--brown2);line-height:1.9}
+.quote-ref{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:5px}
+
+/* INFO */
+.info-box{background:#fffbf0;border:1.5px solid var(--border);border-radius:10px;padding:2px 16px;margin:10px 0;text-align:left}
+.info-row{display:flex;gap:13px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--parchment)}
+.info-row:last-child{border-bottom:none}
+.info-ico{font-size:16px;min-width:20px;padding-top:2px}
+.info-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.info-val{font-size:13.5px;font-weight:500;color:var(--brown);margin-top:2px}
+
+/* COUNTDOWN */
+.cd{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.cd-box{background:var(--crimson);color:#fff;border-radius:9px;width:64px;padding:11px 4px 7px;text-align:center}
+.cd-n{font-family:'Cormorant Garamond',serif;font-size:28px;line-height:1;font-weight:600}
+.cd-l{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;opacity:.75;margin-top:4px}
+
+/* MUSIC PLAYER */
+.music-bar{
+  position:fixed;bottom:20px;right:20px;z-index:100;
+  display:flex;align-items:center;gap:10px;
+  background:var(--crimson);
+  border:1.5px solid var(--gold);
+  border-radius:40px;
+  padding:9px 16px 9px 12px;
+  cursor:pointer;
+  transition:transform .2s;
+  box-shadow:0 4px 20px rgba(0,0,0,.35);
+}
+.music-bar:hover{transform:scale(1.05)}
+.music-icon{font-size:18px;line-height:1;transition:transform .3s}
+.music-icon.playing{animation:spin 4s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.music-label{font-size:11px;color:#fff;letter-spacing:1px;font-family:'Jost',sans-serif;white-space:nowrap}
+.music-waves{display:flex;align-items:flex-end;gap:2px;height:14px;margin-left:2px}
+.music-waves span{
+  width:3px;background:var(--gold-lt);border-radius:2px;
+  animation:wave 0.8s ease-in-out infinite;
+}
+.music-waves span:nth-child(1){height:4px;animation-delay:0s}
+.music-waves span:nth-child(2){height:10px;animation-delay:.15s}
+.music-waves span:nth-child(3){height:7px;animation-delay:.3s}
+.music-waves span:nth-child(4){height:12px;animation-delay:.1s}
+.music-waves span:nth-child(5){height:5px;animation-delay:.25s}
+@keyframes wave{
+  0%,100%{transform:scaleY(.4)}
+  50%{transform:scaleY(1)}
+}
+.music-waves.paused span{animation-play-state:paused}
+
+/* MAP */
+.map-wrap{
+  border-radius:12px;overflow:hidden;
+  border:2px solid var(--border);
+  margin:10px 0;
+  position:relative;
+}
+.map-wrap iframe{display:block;width:100%;height:220px;border:none}
+.map-btn{
+  display:block;width:100%;
+  background:var(--crimson);color:#fff;
+  border:none;padding:13px;
+  font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  font-family:'Jost',sans-serif;cursor:pointer;
+  transition:background .2s;
+}
+.map-btn:hover{background:#5c0d1e}
+
+/* PROGRAMME */
+.prog{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.prog-item{background:#fffbf0;border:1px solid var(--border);border-radius:9px;padding:11px 12px;text-align:center;min-width:90px;flex:1}
+.prog-ico{font-size:20px}
+.prog-nm{font-size:11.5px;font-weight:500;color:var(--brown);margin-top:4px}
+.prog-t{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* RSVP */
+.rsvp-area{text-align:center;padding:10px 0 26px}
+.rsvp-btn{
+  background:var(--crimson);color:#fff;border:none;
+  padding:15px 38px;border-radius:40px;
+  font-size:12px;letter-spacing:2.5px;text-transform:uppercase;
+  font-family:'Jost',sans-serif;cursor:pointer;
+  transition:background .2s,transform .15s;
+}
+.rsvp-btn:hover{background:#5c0d1e;transform:scale(1.03)}
+.rsvp-btn:active{transform:scale(.97)}
+.rsvp-note{font-size:11px;color:var(--muted);margin-top:9px;letter-spacing:.5px}
+
+/* FOOTER */
+.footer{
+  text-align:center;font-size:11px;color:var(--muted);
+  padding:10px 0 22px;border-top:1px solid var(--border);
+  line-height:1.95;letter-spacing:.8px;margin:0 44px;
+}
+.footer-gold{color:var(--gold);font-size:15px}
+
+@media(max-width:520px){
+  body{padding:0 0 60px}
+  .card{max-width:100%}
+  .names{font-size:44px}
+  .inner{padding:0 48px}
+}
+
+/* SPLASH */
+.splash{
+  position:fixed;inset:0;z-index:999;
+  background:#1a0e04;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:24px;cursor:pointer;
+  transition:opacity .8s,visibility .8s;
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-spin{animation:slowspin 12s linear infinite}
+@keyframes slowspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.splash-title{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;color:#f5d98b;
+  font-size:26px;text-align:center;line-height:1.45;
+}
+.splash-sub{font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:#f5d98b;opacity:.6}
+.splash-btn{
+  border:1.5px solid #f5d98b;color:#f5d98b;
+  background:transparent;padding:13px 36px;border-radius:40px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Jost',sans-serif;cursor:pointer;
+  animation:gpulse 2s ease-in-out infinite;
+}
+@keyframes gpulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(245,217,139,.4)}
+  50%{box-shadow:0 0 0 12px rgba(245,217,139,0)}
+}
+/* MUSIC BTN */
+.music-bar{
+  position:fixed;bottom:20px;right:20px;z-index:100;
+  display:flex;align-items:center;gap:8px;
+  background:#7a1228;border:1.5px solid #f5d98b;
+  border-radius:40px;padding:8px 14px 8px 11px;
+  cursor:pointer;transition:transform .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+.music-bar:hover{transform:scale(1.05)}
+.music-ico{font-size:16px;line-height:1}
+.music-lbl{font-size:10px;color:#fff;letter-spacing:1px;font-family:'Jost',sans-serif}
+.music-waves{display:flex;align-items:flex-end;gap:2px;height:12px;margin-left:2px}
+.music-waves span{width:2.5px;background:#f5d98b;border-radius:2px;
+  animation:mwave .8s ease-in-out infinite}
+.music-waves span:nth-child(1){height:4px;animation-delay:0s}
+.music-waves span:nth-child(2){height:10px;animation-delay:.15s}
+.music-waves span:nth-child(3){height:6px;animation-delay:.3s}
+.music-waves span:nth-child(4){height:11px;animation-delay:.1s}
+.music-waves span:nth-child(5){height:5px;animation-delay:.25s}
+@keyframes mwave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.music-waves.paused span{animation-play-state:paused}
+</style>
+</head>
+<body>
+<!-- SPLASH -->
+<div class="splash" id="splash" onclick="openInvite()">
+  <svg class="splash-spin" width="80" height="80" viewBox="0 0 80 80" fill="none">
+    <g transform="translate(40,40)">
+      <circle r="6" fill="#f5d98b"/>
+      <path d="M0-20Q5-11 0-4Q-5-11 0-20Z" fill="#f5d98b"/>
+      <path d="M0 20Q5 11 0 4Q-5 11 0 20Z" fill="#f5d98b"/>
+      <path d="M-20 0Q-11 5-4 0Q-11-5-20 0Z" fill="#f5d98b"/>
+      <path d="M20 0Q11 5 4 0Q11-5 20 0Z" fill="#f5d98b"/>
+      <path d="M-14-14Q-7.5-4-3.5-3.5Q-4-7.5-14-14Z" fill="#f5d98b"/>
+      <path d="M14-14Q7.5-4 3.5-3.5Q4-7.5 14-14Z" fill="#f5d98b"/>
+      <path d="M-14 14Q-7.5 4-3.5 3.5Q-4 7.5-14 14Z" fill="#f5d98b"/>
+      <path d="M14 14Q7.5 4 3.5 3.5Q4 7.5 14 14Z" fill="#f5d98b"/>
+      <circle r="28" stroke="#f5d98b" stroke-width=".6" fill="none"/>
+      <circle r="34" stroke="#f5d98b" stroke-width=".3" fill="none" stroke-dasharray="3,4"/>
+    </g>
+  </svg>
+  <p class="splash-title">Даъватномаи тӯй</p>
+  <p class="splash-sub"></p>
+  <button class="splash-btn">Кушодан ▶</button>
+</div>
+
+<!-- MUSIC -->
+<div class="music-bar" id="musicBar" onclick="toggleMusic()">
+  <span class="music-ico" id="musicIco">🎵</span>
+  <span class="music-lbl" id="musicLbl">Мусиқӣ</span>
+  <div class="music-waves paused" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="/song.mp3" type="audio/mpeg"/>
+</audio>
+
+<!-- MUSIC PLAYER (fixed) -->
+<div class="music-bar" id="musicBar" onclick="toggleMusic()" title="Мусиқӣ">
+  <span class="music-icon" id="musicIcon">🎵</span>
+  <span class="music-label" id="musicLabel">Мусиқӣ</span>
+  <div class="music-waves paused" id="musicWaves">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- Замените src на ссылку вашего MP3 файла -->
+<audio id="bgMusic" loop>
+  <source src="/song.mp3" type="audio/mpeg"/>
+</audio>
+
+<main class="card">
+
+<!-- TOP CHAKAN BAND -->
+<svg width="100%" viewBox="0 0 480 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+  <rect width="480" height="60" fill="#7a1228"/>
+  <path d="M0,30 Q20,18 40,30 Q60,42 80,30 Q100,18 120,30 Q140,42 160,30 Q180,18 200,30 Q220,42 240,30 Q260,18 280,30 Q300,42 320,30 Q340,18 360,30 Q380,42 400,30 Q420,18 440,30 Q460,42 480,30" stroke="#f0c860" stroke-width="1.1" fill="none" opacity=".7"/>
+  <path d="M0,30 Q20,42 40,30 Q60,18 80,30 Q100,42 120,30 Q140,18 160,30 Q180,42 200,30 Q220,18 240,30 Q260,42 280,30 Q300,18 320,30 Q340,42 360,30 Q380,18 400,30 Q420,42 440,30 Q460,18 480,30" stroke="#c8902a" stroke-width=".7" fill="none" opacity=".5"/>
+  <g fill="#f0c860">
+    <g transform="translate(40,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(80,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(120,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(160,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(200,30)"><circle r="5.5"/><path d="M0-14Q4-8 0-3Q-4-8 0-14Z"/><path d="M0 14Q4 8 0 3Q-4 8 0 14Z"/><path d="M-14 0Q-8 4-3 0Q-8-4-14 0Z"/><path d="M14 0Q8 4 3 0Q8-4 14 0Z"/><path d="M-9.5-9.5Q-5-3-2-2Q-3-5-9.5-9.5Z"/><path d="M9.5-9.5Q5-3 2-2Q3-5 9.5-9.5Z"/><path d="M-9.5 9.5Q-5 3-2 2Q-3 5-9.5 9.5Z"/><path d="M9.5 9.5Q5 3 2 2Q3 5 9.5 9.5Z"/></g>
+    <g transform="translate(240,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(280,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(320,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(360,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(400,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(440,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/></g>
+  </g>
+  <path d="M0,60 Q20,44 40,60 Q60,44 80,60 Q100,44 120,60 Q140,44 160,60 Q180,44 200,60 Q220,44 240,60 Q260,44 280,60 Q300,44 320,60 Q340,44 360,60 Q380,44 400,60 Q420,44 440,60 Q460,44 480,60Z" fill="#fdf5e4"/>
+</svg>
+
+<!-- LEFT SIDE CHAKAN -->
+<div class="chakan-side left" aria-hidden="true">
+  <svg viewBox="0 0 44 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="44" height="1200" fill="#7a1228"/>
+    <path d="M22,0 Q17,50 22,100 Q27,150 22,200 Q17,250 22,300 Q27,350 22,400 Q17,450 22,500 Q27,550 22,600 Q17,650 22,700 Q27,750 22,800 Q17,850 22,900 Q27,950 22,1000 Q17,1050 22,1100 Q27,1150 22,1200" stroke="#f0c860" stroke-width="1.3" fill="none"/>
+    <path d="M22,0 Q27,50 22,100 Q17,150 22,200 Q27,250 22,300 Q17,350 22,400 Q27,450 22,500 Q17,550 22,600 Q27,650 22,700 Q17,750 22,800 Q27,850 22,900 Q17,950 22,1000 Q27,1050 22,1100 Q17,1150 22,1200" stroke="#c8902a" stroke-width=".7" fill="none" opacity=".55"/>
+    <g fill="#f0c860">
+      <g transform="translate(22,75)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/><path d="M-9 9Q-5 3-2 2Q-3 5-9 9Z"/><path d="M9 9Q5 3 2 2Q3 5 9 9Z"/></g>
+      <g transform="translate(22,175)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,275)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/><path d="M-9 9Q-5 3-2 2Q-3 5-9 9Z"/><path d="M9 9Q5 3 2 2Q3 5 9 9Z"/></g>
+      <g transform="translate(22,375)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,475)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/><path d="M-9 9Q-5 3-2 2Q-3 5-9 9Z"/><path d="M9 9Q5 3 2 2Q3 5 9 9Z"/></g>
+      <g transform="translate(22,575)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,675)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/></g>
+      <g transform="translate(22,775)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,875)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/></g>
+      <g transform="translate(22,975)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,1075)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/></g>
+      <g transform="translate(22,1175)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,125)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,225)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,325)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,425)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,525)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,625)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,725)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,825)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,925)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,1025)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,1125)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+    </g>
+  </svg>
+</div>
+
+<!-- RIGHT SIDE CHAKAN -->
+<div class="chakan-side right" aria-hidden="true">
+  <svg viewBox="0 0 44 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect width="44" height="1200" fill="#7a1228"/>
+    <path d="M22,0 Q17,50 22,100 Q27,150 22,200 Q17,250 22,300 Q27,350 22,400 Q17,450 22,500 Q27,550 22,600 Q17,650 22,700 Q27,750 22,800 Q17,850 22,900 Q27,950 22,1000 Q17,1050 22,1100 Q27,1150 22,1200" stroke="#f0c860" stroke-width="1.3" fill="none"/>
+    <path d="M22,0 Q27,50 22,100 Q17,150 22,200 Q27,250 22,300 Q17,350 22,400 Q27,450 22,500 Q17,550 22,600 Q27,650 22,700 Q17,750 22,800 Q27,850 22,900 Q17,950 22,1000 Q27,1050 22,1100 Q17,1150 22,1200" stroke="#c8902a" stroke-width=".7" fill="none" opacity=".55"/>
+    <g fill="#f0c860">
+      <g transform="translate(22,75)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/><path d="M-9 9Q-5 3-2 2Q-3 5-9 9Z"/><path d="M9 9Q5 3 2 2Q3 5 9 9Z"/></g>
+      <g transform="translate(22,175)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,275)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/><path d="M-9 9Q-5 3-2 2Q-3 5-9 9Z"/><path d="M9 9Q5 3 2 2Q3 5 9 9Z"/></g>
+      <g transform="translate(22,375)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,475)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/><path d="M-9 9Q-5 3-2 2Q-3 5-9 9Z"/><path d="M9 9Q5 3 2 2Q3 5 9 9Z"/></g>
+      <g transform="translate(22,575)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,675)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/><path d="M-9-9Q-5-3-2-2Q-3-5-9-9Z"/><path d="M9-9Q5-3 2-2Q3-5 9-9Z"/></g>
+      <g transform="translate(22,775)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,875)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/></g>
+      <g transform="translate(22,975)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,1075)"><circle r="5"/><path d="M0-13Q3.5-7.5 0-2.5Q-3.5-7.5 0-13Z"/><path d="M0 13Q3.5 7.5 0 2.5Q-3.5 7.5 0 13Z"/><path d="M-13 0Q-7.5 3.5-2.5 0Q-7.5-3.5-13 0Z"/><path d="M13 0Q7.5 3.5 2.5 0Q7.5-3.5 13 0Z"/></g>
+      <g transform="translate(22,1175)"><circle r="3.5"/><path d="M0-10Q2.5-6 0-2Q-2.5-6 0-10Z"/><path d="M0 10Q2.5 6 0 2Q-2.5 6 0 10Z"/><path d="M-10 0Q-6 2.5-2 0Q-6-2.5-10 0Z"/><path d="M10 0Q6 2.5 2 0Q6-2.5 10 0Z"/></g>
+      <g transform="translate(22,125)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,225)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,325)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,425)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,525)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,625)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,725)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,825)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,925)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,1025)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+      <g transform="translate(22,1125)"><path d="M0 0Q-9-4-8-13" stroke="#f0c860" stroke-width=".9" fill="none"/><circle cx="-8" cy="-13" r="2.3"/></g>
+    </g>
+  </svg>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-bg" viewBox="0 0 480 230" preserveAspectRatio="xMidYMid slice">
+    <g fill="#f0c860">
+      <g transform="translate(44,44)"><circle r="7"/><path d="M0-18Q5-10.5 0-3.5Q-5-10.5 0-18Z"/><path d="M0 18Q5 10.5 0 3.5Q-5 10.5 0 18Z"/><path d="M-18 0Q-10.5 5-3.5 0Q-10.5-5-18 0Z"/><path d="M18 0Q10.5 5 3.5 0Q10.5-5 18 0Z"/><path d="M-12-12Q-6.5-3.5-2.5-2.5Q-3.5-6.5-12-12Z"/><path d="M12-12Q6.5-3.5 2.5-2.5Q3.5-6.5 12-12Z"/><path d="M-12 12Q-6.5 3.5-2.5 2.5Q-3.5 6.5-12 12Z"/><path d="M12 12Q6.5 3.5 2.5 2.5Q3.5 6.5 12 12Z"/></g>
+      <g transform="translate(436,44)"><circle r="7"/><path d="M0-18Q5-10.5 0-3.5Q-5-10.5 0-18Z"/><path d="M0 18Q5 10.5 0 3.5Q-5 10.5 0 18Z"/><path d="M-18 0Q-10.5 5-3.5 0Q-10.5-5-18 0Z"/><path d="M18 0Q10.5 5 3.5 0Q10.5-5 18 0Z"/><path d="M-12-12Q-6.5-3.5-2.5-2.5Q-3.5-6.5-12-12Z"/><path d="M12-12Q6.5-3.5 2.5-2.5Q3.5-6.5 12-12Z"/><path d="M-12 12Q-6.5 3.5-2.5 2.5Q-3.5 6.5-12 12Z"/><path d="M12 12Q6.5 3.5 2.5 2.5Q3.5 6.5 12 12Z"/></g>
+      <g transform="translate(240,115)"><circle r="9"/><path d="M0-22Q6-13 0-4.5Q-6-13 0-22Z"/><path d="M0 22Q6 13 0 4.5Q-6 13 0 22Z"/><path d="M-22 0Q-13 6-4.5 0Q-13-6-22 0Z"/><path d="M22 0Q13 6 4.5 0Q13-6 22 0Z"/><path d="M-15.5-15.5Q-8-4-3-3Q-4-8-15.5-15.5Z"/><path d="M15.5-15.5Q8-4 3-3Q4-8 15.5-15.5Z"/><path d="M-15.5 15.5Q-8 4-3 3Q-4 8-15.5 15.5Z"/><path d="M15.5 15.5Q8 4 3 3Q4 8 15.5 15.5Z"/></g>
+      <path d="M44,60 Q38,90 44,120 Q50,150 44,180" stroke="#f0c860" stroke-width="1.2" fill="none"/>
+      <path d="M436,60 Q442,90 436,120 Q430,150 436,180" stroke="#f0c860" stroke-width="1.2" fill="none"/>
+      <circle cx="38" cy="90" r="3"/><circle cx="50" cy="130" r="2.5"/>
+      <circle cx="442" cy="90" r="3"/><circle cx="430" cy="130" r="2.5"/>
+    </g>
+  </svg>
+  <p class="bismillah">ДАЪВАТНОМА</p>
+  <h1 class="names">
+    <em>Баҳодур</em>
+    <span class="amp">&amp;</span>
+    <em>Лайло</em>
+  </h1>
+  <p class="hero-date">20 Июн · 2026 · Шанбе</p>
+  <div class="hero-wave">
+    <svg viewBox="0 0 480 36" preserveAspectRatio="none"><path d="M0,0 Q60,36 120,18 Q180,0 240,18 Q300,36 360,18 Q420,0 480,18 L480,36 L0,36Z" fill="#fdf5e4"/></svg>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body">
+<div class="inner">
+
+  <!-- reusable wave macro via <use> not possible in HTML, so inline each -->
+  <svg class="wdiv" viewBox="0 0 392 22" fill="none" style="margin:14px 0 4px">
+    <path d="M0,11 Q16,4 32,11 Q48,18 64,11 Q80,4 96,11 Q112,18 128,11 Q144,4 160,11 Q176,18 192,11 Q208,4 224,11 Q240,18 256,11 Q272,4 288,11 Q304,18 320,11 Q336,4 352,11 Q368,18 384,11" stroke="#d4a86a" stroke-width="1" fill="none"/>
+    <g fill="#9b1a36"><circle cx="32" cy="11" r="2.5"/><circle cx="64" cy="11" r="1.8"/><circle cx="96" cy="11" r="2.5"/><circle cx="128" cy="11" r="1.8"/><circle cx="160" cy="11" r="2.5"/><circle cx="192" cy="11" r="3.2"/><circle cx="224" cy="11" r="2.5"/><circle cx="256" cy="11" r="1.8"/><circle cx="288" cy="11" r="2.5"/><circle cx="320" cy="11" r="1.8"/><circle cx="352" cy="11" r="2.5"/></g>
+  </svg>
+
+  <!-- COUPLE + QUOTE -->
+  <div class="sec reveal">
+    <div class="couple-row">
+      <div class="photo"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="22" r="12" fill="#c8902a" opacity=".55"/><path d="M8,58 Q8,40 30,40 Q52,40 52,58" fill="#c8902a" opacity=".45"/></svg></div>
+      <div class="heart-ico">❤</div>
+      <div class="photo"><svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="22" r="12" fill="#7a1228" opacity=".5"/><path d="M8,58 Q8,40 30,40 Q52,40 52,58" fill="#7a1228" opacity=".4"/></svg></div>
+    </div>
+    <div class="quote-wrap">
+      <p class="quote-txt">
+        «Эй дӯст, маросими муборак дорам,
+        Шодии маро биё, бубинем бо ҳам.
+        Ин даъвати мо агар ба дил бардорӣ,
+        Хоки қадамат ба дида мебардорам.</p>
+    </div>
+  </div>
+
+  <svg class="wdiv" viewBox="0 0 392 22" fill="none"><path d="M0,11 Q16,4 32,11 Q48,18 64,11 Q80,4 96,11 Q112,18 128,11 Q144,4 160,11 Q176,18 192,11 Q208,4 224,11 Q240,18 256,11 Q272,4 288,11 Q304,18 320,11 Q336,4 352,11 Q368,18 384,11" stroke="#d4a86a" stroke-width="1" fill="none"/><g fill="#9b1a36"><circle cx="32" cy="11" r="2.5"/><circle cx="64" cy="11" r="1.8"/><circle cx="96" cy="11" r="2.5"/><circle cx="128" cy="11" r="1.8"/><circle cx="160" cy="11" r="2.5"/><circle cx="192" cy="11" r="3.2"/><circle cx="224" cy="11" r="2.5"/><circle cx="256" cy="11" r="1.8"/><circle cx="288" cy="11" r="2.5"/><circle cx="320" cy="11" r="1.8"/><circle cx="352" cy="11" r="2.5"/></g></svg>
+
+  <!-- INFO -->
+  <div class="sec reveal">
+    <h2 class="sec-title">Маълумоти маросим</h2>
+    <div class="info-box">
+      <div class="info-row"><span class="info-ico">📅</span><div><div class="info-lbl">Сана</div><div class="info-val">20 июни 2026, шанбе</div></div></div>
+      <div class="info-row"><span class="info-ico">🕐</span><div><div class="info-lbl">Вақт</div><div class="info-val">Соати 16:00 - 19:00</div></div></div>
+      <div class="info-row"><span class="info-ico">📍</span><div><div class="info-lbl">Макон</div><div class="info-val">Тӯйхонаи «Панҷруд», Душанбе</div></div></div>
+      <div class="info-row"><span class="info-ico">📞</span><div><div class="info-lbl">Тамос</div><div class="info-val">+992 981000001</div></div></div>
+    </div>
+  </div>
+
+  <svg class="wdiv" viewBox="0 0 392 22" fill="none"><path d="M0,11 Q16,4 32,11 Q48,18 64,11 Q80,4 96,11 Q112,18 128,11 Q144,4 160,11 Q176,18 192,11 Q208,4 224,11 Q240,18 256,11 Q272,4 288,11 Q304,18 320,11 Q336,4 352,11 Q368,18 384,11" stroke="#d4a86a" stroke-width="1" fill="none"/><g fill="#9b1a36"><circle cx="32" cy="11" r="2.5"/><circle cx="64" cy="11" r="1.8"/><circle cx="96" cy="11" r="2.5"/><circle cx="128" cy="11" r="1.8"/><circle cx="160" cy="11" r="2.5"/><circle cx="192" cy="11" r="3.2"/><circle cx="224" cy="11" r="2.5"/><circle cx="256" cy="11" r="1.8"/><circle cx="288" cy="11" r="2.5"/><circle cx="320" cy="11" r="1.8"/><circle cx="352" cy="11" r="2.5"/></g></svg>
+
+  <!-- COUNTDOWN -->
+  <div class="sec reveal">
+    <h2 class="sec-title">То тӯй монд</h2>
+    <div class="cd" role="timer">
+      <div class="cd-box"><div class="cd-n" id="cd-d">--</div><div class="cd-l">Рӯз</div></div>
+      <div class="cd-box"><div class="cd-n" id="cd-h">--</div><div class="cd-l">Соат</div></div>
+      <div class="cd-box"><div class="cd-n" id="cd-m">--</div><div class="cd-l">Дақиқа</div></div>
+      <div class="cd-box"><div class="cd-n" id="cd-s">--</div><div class="cd-l">Сония</div></div>
+    </div>
+  </div>
+
+  <svg class="wdiv" viewBox="0 0 392 22" fill="none"><path d="M0,11 Q16,4 32,11 Q48,18 64,11 Q80,4 96,11 Q112,18 128,11 Q144,4 160,11 Q176,18 192,11 Q208,4 224,11 Q240,18 256,11 Q272,4 288,11 Q304,18 320,11 Q336,4 352,11 Q368,18 384,11" stroke="#d4a86a" stroke-width="1" fill="none"/><g fill="#9b1a36"><circle cx="32" cy="11" r="2.5"/><circle cx="64" cy="11" r="1.8"/><circle cx="96" cy="11" r="2.5"/><circle cx="128" cy="11" r="1.8"/><circle cx="160" cy="11" r="2.5"/><circle cx="192" cy="11" r="3.2"/><circle cx="224" cy="11" r="2.5"/><circle cx="256" cy="11" r="1.8"/><circle cx="288" cy="11" r="2.5"/><circle cx="320" cy="11" r="1.8"/><circle cx="352" cy="11" r="2.5"/></g></svg>
+
+  <!-- PROGRAMME -->
+  <div class="sec reveal">
+    <h2 class="sec-title">Барномаи шаб</h2>
+    <div class="prog">
+      <div class="prog-item"><div class="prog-ico">🍽️</div><div class="prog-nm">Зиёфати туй</div><div class="prog-t">16:00</div></div>
+      <div class="prog-item"><div class="prog-ico">💃</div><div class="prog-nm">Рақсу суруд</div><div class="prog-t">17:00</div></div>
+      <div class="prog-item"><div class="prog-ico">🎂</div><div class="prog-nm">Буридани торт</div><div class="prog-t">17:30</div></div>
+    </div>
+  </div>
+
+  <svg class="wdiv" viewBox="0 0 392 22" fill="none"><path d="M0,11 Q16,4 32,11 Q48,18 64,11 Q80,4 96,11 Q112,18 128,11 Q144,4 160,11 Q176,18 192,11 Q208,4 224,11 Q240,18 256,11 Q272,4 288,11 Q304,18 320,11 Q336,4 352,11 Q368,18 384,11" stroke="#d4a86a" stroke-width="1" fill="none"/><g fill="#9b1a36"><circle cx="32" cy="11" r="2.5"/><circle cx="64" cy="11" r="1.8"/><circle cx="96" cy="11" r="2.5"/><circle cx="128" cy="11" r="1.8"/><circle cx="160" cy="11" r="2.5"/><circle cx="192" cy="11" r="3.2"/><circle cx="224" cy="11" r="2.5"/><circle cx="256" cy="11" r="1.8"/><circle cx="288" cy="11" r="2.5"/><circle cx="320" cy="11" r="1.8"/><circle cx="352" cy="11" r="2.5"/></g></svg>
+
+  <!-- MAP / LOCATION -->
+  <div class="sec reveal">
+    <h2 class="sec-title">Харитаи тӯйхона</h2>
+    <div class="map-wrap">
+      <!--
+        КАК ВСТАВИТЬ СВОЮ КАРТУ:
+        1. Откройте maps.google.com
+        2. Найдите ресторан
+        3. Нажмите "Поделиться" → "Встроить карту"
+        4. Скопируйте <iframe src="..."> и вставьте сюда
+      -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.4!2d68.7864!3d38.5598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDMzJzM1LjMiTiA2OMKwNDcnMTEuMCJF!5e0!3m2!1sru!2stj!4v1234567890"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <button class="map-btn" onclick="window.open('https://maps.app.goo.gl/EjGWt3UMHaeChNLb8','_blank')">
+        📍 Харитаро кушоед
+      </button>
+    </div>
+  </div>
+
+  <!-- RSVP -->
+  <div class="rsvp-area reveal">
+    <button class="rsvp-btn" onclick="alert('Ташаккур! Тасдиқи шумо қабул шуд 🌹')">Меоям ✓</button>
+ 
+  </div>
+
+</div>
+
+<footer class="footer reveal">
+  Ташрифи шумо моро хурсанд хоҳад кард<br>
+  <span class="footer-gold">❧</span> Оилаи Турсуновҳо <span class="footer-gold">❧</span>
+</footer>
+
+<!-- BOTTOM CHAKAN BAND -->
+<svg width="100%" viewBox="0 0 480 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;transform:scaleY(-1)">
+  <rect width="480" height="60" fill="#7a1228"/>
+  <path d="M0,30 Q20,18 40,30 Q60,42 80,30 Q100,18 120,30 Q140,42 160,30 Q180,18 200,30 Q220,42 240,30 Q260,18 280,30 Q300,42 320,30 Q340,18 360,30 Q380,42 400,30 Q420,18 440,30 Q460,42 480,30" stroke="#f0c860" stroke-width="1.1" fill="none" opacity=".7"/>
+  <path d="M0,30 Q20,42 40,30 Q60,18 80,30 Q100,42 120,30 Q140,18 160,30 Q180,42 200,30 Q220,18 240,30 Q260,42 280,30 Q300,18 320,30 Q340,42 360,30 Q380,18 400,30 Q420,42 440,30 Q460,18 480,30" stroke="#c8902a" stroke-width=".7" fill="none" opacity=".5"/>
+  <g fill="#f0c860">
+    <g transform="translate(40,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(120,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(200,30)"><circle r="5.5"/><path d="M0-14Q4-8 0-3Q-4-8 0-14Z"/><path d="M0 14Q4 8 0 3Q-4 8 0 14Z"/><path d="M-14 0Q-8 4-3 0Q-8-4-14 0Z"/><path d="M14 0Q8 4 3 0Q8-4 14 0Z"/><path d="M-9.5-9.5Q-5-3-2-2Q-3-5-9.5-9.5Z"/><path d="M9.5-9.5Q5-3 2-2Q3-5 9.5-9.5Z"/><path d="M-9.5 9.5Q-5 3-2 2Q-3 5-9.5 9.5Z"/><path d="M9.5 9.5Q5 3 2 2Q3 5 9.5 9.5Z"/></g>
+    <g transform="translate(280,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(360,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/><path d="M-8-8Q-4.5-2.5-2-2Q-2.5-4.5-8-8Z"/><path d="M8-8Q4.5-2.5 2-2Q2.5-4.5 8-8Z"/><path d="M-8 8Q-4.5 2.5-2 2Q-2.5 4.5-8 8Z"/><path d="M8 8Q4.5 2.5 2 2Q2.5 4.5 8 8Z"/></g>
+    <g transform="translate(440,30)"><circle r="4.5"/><path d="M0-12Q3.5-7 0-2.5Q-3.5-7 0-12Z"/><path d="M0 12Q3.5 7 0 2.5Q-3.5 7 0 12Z"/><path d="M-12 0Q-7 3.5-2.5 0Q-7-3.5-12 0Z"/><path d="M12 0Q7 3.5 2.5 0Q7-3.5 12 0Z"/></g>
+    <g transform="translate(80,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(160,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(240,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(320,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+    <g transform="translate(400,30)"><circle r="3"/><path d="M0-8Q2.5-4.5 0-1.5Q-2.5-4.5 0-8Z"/><path d="M0 8Q2.5 4.5 0 1.5Q-2.5 4.5 0 8Z"/><path d="M-8 0Q-4.5 2.5-1.5 0Q-4.5-2.5-8 0Z"/><path d="M8 0Q4.5 2.5 1.5 0Q4.5-2.5 8 0Z"/></g>
+  </g>
+  <path d="M0,60 Q20,44 40,60 Q60,44 80,60 Q100,44 120,60 Q140,44 160,60 Q180,44 200,60 Q220,44 240,60 Q260,44 280,60 Q300,44 320,60 Q340,44 360,60 Q380,44 400,60 Q420,44 440,60 Q460,44 480,60Z" fill="#fdf5e4"/>
+</svg>
+
+</div>
+</main>
+
+<script>
+var playing=false;
+function openInvite(){
+  document.getElementById('splash').classList.add('hide');
+  var audio=document.getElementById('bgMusic');
+  audio.play().then(function(){
+    playing=true;
+    document.getElementById('musicIco').textContent='🎶';
+    document.getElementById('musicLbl').textContent='Қатъ';
+    document.getElementById('musicWaves').classList.remove('paused');
+  }).catch(function(){});
+}
+function toggleMusic(){
+  var audio=document.getElementById('bgMusic');
+  var ico=document.getElementById('musicIco');
+  var lbl=document.getElementById('musicLbl');
+  var waves=document.getElementById('musicWaves');
+  if(playing){
+    audio.pause();
+    ico.textContent='🎵';lbl.textContent='Мусиқӣ';
+    waves.classList.add('paused');playing=false;
+  }else{
+    audio.play().then(function(){
+      ico.textContent='🎶';lbl.textContent='Қатъ';
+      waves.classList.remove('paused');playing=true;
+    });
+  }
+}
+
+/* MUSIC */
+var musicPlaying=false;
+function toggleMusic(){
+  var audio=document.getElementById('bgMusic');
+  var icon=document.getElementById('musicIcon');
+  var label=document.getElementById('musicLabel');
+  var waves=document.getElementById('musicWaves');
+  if(musicPlaying){
+    audio.pause();
+    icon.textContent='🎵';
+    icon.style.animation='none';
+    label.textContent='Мусиқӣ';
+    waves.classList.add('paused');
+    musicPlaying=false;
+  }else{
+    audio.play().then(function(){
+      icon.textContent='🎶';
+      icon.style.animation='spin 4s linear infinite';
+      label.textContent='Қатъ кардан';
+      waves.classList.remove('paused');
+      musicPlaying=true;
+    }).catch(function(){
+      label.textContent='Хато!';
+    });
+  }
+}
+/* Авто-воспроизведение при первом касании страницы */
+document.addEventListener('click',function startOnce(){
+  if(!musicPlaying) toggleMusic();
+  document.removeEventListener('click',startOnce);
+},{once:true});
+(function(){
+  var t=new Date('2026-06-20T16:00:00');
+  function tick(){
+    var d=t-Date.now();if(d<0)d=0;
+    document.getElementById('cd-d').textContent=Math.floor(d/86400000);
+    document.getElementById('cd-h').textContent=Math.floor(d%86400000/3600000);
+    document.getElementById('cd-m').textContent=Math.floor(d%3600000/60000);
+    document.getElementById('cd-s').textContent=Math.floor(d%60000/1000);
+  }
+  tick();setInterval(tick,1000);
+})();
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){
+      e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+    },{threshold:.1});
+    els.forEach(function(el){io.observe(el)});
+  }else{
+    els.forEach(function(el){el.classList.add('in')});
+  }
+})();
+</script>
+</body>
+</html>
